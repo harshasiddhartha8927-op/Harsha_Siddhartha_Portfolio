@@ -23,7 +23,7 @@ import { AdminContact } from './admin/AdminContact';
 
 function PublicPortfolio() {
   return (
-    <div className="bg-[#0C0C0C] text-[#D7E2EA] font-kanit overflow-x-clip w-full min-h-screen selection:bg-[#B600A8] selection:text-white">
+    <div className="bg-canvas text-champagne font-kanit overflow-x-clip w-full min-h-screen selection:bg-jade selection:text-ink">
       <HeroSection />
       <MarqueeSection />
       <AboutSection />

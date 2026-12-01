@@ -30,10 +30,10 @@ export const AdminAbout: React.FC = () => {
     >
       {/* Header */}
       <div>
-        <h1 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight flex items-center gap-3">
-          <UserCheck className="w-7 h-7 text-[#B600A8]" /> Profile &amp; Bio Settings
+        <h1 className="text-2xl sm:text-3xl font-black text-champagne uppercase tracking-tight flex items-center gap-3">
+          <UserCheck className="w-7 h-7 text-jade" /> Profile &amp; Bio Settings
         </h1>
-        <p className="text-xs text-gray-400 font-light mt-1">
+        <p className="text-xs text-muted font-light mt-1">
           Update personal details, degree, specialization, avatar portrait, and scroll reveal introduction
         </p>
       </div>
@@ -45,9 +45,9 @@ export const AdminAbout: React.FC = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-3 shadow-xl"
+            className="p-4 rounded-2xl bg-jade/10 border border-jade/30 text-jade text-xs flex items-center gap-3 shadow-sm"
           >
-            <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-emerald-400" />
+            <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-jade" />
             <span className="font-medium">
               Profile information successfully updated! Public portfolio updated live.
             </span>
@@ -59,28 +59,28 @@ export const AdminAbout: React.FC = () => {
         {/* Form Container */}
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-8 bg-[#121218]/90 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl"
+          className="lg:col-span-8 bg-surface backdrop-blur-xl border border-outline rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm"
         >
-          <h2 className="text-lg font-bold text-white uppercase tracking-tight flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-[#B600A8]" /> Personal Details
+          <h2 className="text-lg font-bold text-champagne uppercase tracking-tight flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-jade" /> Personal Details
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs uppercase tracking-wider text-gray-300 mb-2 font-semibold">
-                Full Name <span className="text-red-400">*</span>
+              <label className="block text-xs uppercase tracking-wider text-muted mb-2 font-semibold">
+                Full Name <span className="text-error-ink">*</span>
               </label>
               <input
                 type="text"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl bg-[#181820] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-[#B600A8] text-sm transition-all"
+                className="w-full px-4 py-3 rounded-xl bg-canvas border border-outline text-champagne placeholder-muted focus:outline-none focus:border-jade text-sm transition-all"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-wider text-gray-300 mb-2 font-semibold">
+              <label className="block text-xs uppercase tracking-wider text-muted mb-2 font-semibold">
                 Portfolio Title / Role
               </label>
               <input
@@ -88,34 +88,34 @@ export const AdminAbout: React.FC = () => {
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 placeholder="e.g. AI Specialist & Full-Stack Developer"
-                className="w-full px-4 py-3 rounded-xl bg-[#181820] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-[#B600A8] text-sm transition-all"
+                className="w-full px-4 py-3 rounded-xl bg-canvas border border-outline text-champagne placeholder-muted focus:outline-none focus:border-jade text-sm transition-all"
               />
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-wider text-gray-300 mb-2 font-semibold">
-                Education / Degree <span className="text-red-400">*</span>
+              <label className="block text-xs uppercase tracking-wider text-muted mb-2 font-semibold">
+                Education / Degree <span className="text-error-ink">*</span>
               </label>
               <input
                 type="text"
                 value={formData.education}
                 onChange={(e) => setFormData({ ...formData, education: e.target.value })}
                 placeholder="B.Tech — Computer Science and Engineering"
-                className="w-full px-4 py-3 rounded-xl bg-[#181820] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-[#B600A8] text-sm transition-all"
+                className="w-full px-4 py-3 rounded-xl bg-canvas border border-outline text-champagne placeholder-muted focus:outline-none focus:border-jade text-sm transition-all"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-wider text-gray-300 mb-2 font-semibold">
-                Specialization <span className="text-red-400">*</span>
+              <label className="block text-xs uppercase tracking-wider text-muted mb-2 font-semibold">
+                Specialization <span className="text-error-ink">*</span>
               </label>
               <input
                 type="text"
                 value={formData.specialization}
                 onChange={(e) => setFormData({ ...formData, specialization: e.target.value })}
                 placeholder="Generative AI"
-                className="w-full px-4 py-3 rounded-xl bg-[#181820] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-[#B600A8] text-sm transition-all"
+                className="w-full px-4 py-3 rounded-xl bg-canvas border border-outline text-champagne placeholder-muted focus:outline-none focus:border-jade text-sm transition-all"
                 required
               />
             </div>
@@ -130,10 +130,10 @@ export const AdminAbout: React.FC = () => {
 
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="block text-xs uppercase tracking-wider text-gray-300 font-semibold">
+              <label className="block text-xs uppercase tracking-wider text-muted font-semibold">
                 About Bio (Scroll Reveal Animated Paragraph)
               </label>
-              <span className="text-[10px] text-gray-400 font-mono">
+              <span className="text-[10px] text-muted font-mono">
                 {bioWordCount} words &bull; {bioCharCount} chars
               </span>
             </div>
@@ -142,14 +142,14 @@ export const AdminAbout: React.FC = () => {
               value={formData.bio}
               onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
               placeholder="With passion for innovation and engineering, I specialize in Generative AI..."
-              className="w-full px-4 py-3 rounded-xl bg-[#181820] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-[#B600A8] text-sm leading-relaxed transition-all"
+              className="w-full px-4 py-3 rounded-xl bg-canvas border border-outline text-champagne placeholder-muted focus:outline-none focus:border-jade text-sm leading-relaxed transition-all"
             />
           </div>
 
-          <div className="flex justify-end pt-4 border-t border-white/10">
+          <div className="flex justify-end pt-4 border-t border-outline">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 px-10 py-3.5 rounded-2xl bg-gradient-to-r from-[#B600A8] to-[#8B5CF6] text-white font-semibold text-xs uppercase tracking-widest hover:opacity-90 transition-all shadow-xl shadow-[#B600A8]/25 cursor-pointer"
+              className="inline-flex items-center gap-2 px-10 py-3.5 rounded-2xl bg-jade text-ink font-semibold text-xs uppercase tracking-widest hover:opacity-90 transition-all shadow-sm shadow-jade/25 cursor-pointer"
             >
               <Save className="w-4 h-4" /> Save Changes
             </button>
@@ -158,11 +158,11 @@ export const AdminAbout: React.FC = () => {
 
         {/* Live Public Profile Simulation Card */}
         <div className="lg:col-span-4 space-y-4">
-          <span className="text-xs uppercase tracking-widest font-bold text-gray-400 block">
+          <span className="text-xs uppercase tracking-widest font-bold text-muted block">
             Live Card Preview
           </span>
 
-          <div className="admin-card-glow rounded-3xl p-6 text-center space-y-4 shadow-xl">
+          <div className="admin-card-glow rounded-3xl p-6 text-center space-y-4 shadow-sm">
             <div className="relative inline-block mx-auto">
               <img
                 src={
@@ -170,28 +170,28 @@ export const AdminAbout: React.FC = () => {
                   'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85'
                 }
                 alt={formData.name}
-                className="w-24 h-24 rounded-2xl object-cover border-2 border-[#B600A8]/60 mx-auto shadow-xl"
+                className="w-24 h-24 rounded-2xl object-cover border-2 border-jade/60 mx-auto shadow-sm"
               />
-              <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-[#121218] led-pulse-green"></span>
+              <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-jade border-2 border-surface led-pulse-green"></span>
             </div>
 
             <div>
-              <h3 className="font-bold text-white text-lg uppercase">{formData.name}</h3>
-              <p className="text-xs text-[#E266DA] font-medium mt-0.5">{formData.title}</p>
+              <h3 className="font-bold text-champagne text-lg uppercase">{formData.name}</h3>
+              <p className="text-xs text-jade font-medium mt-0.5">{formData.title}</p>
             </div>
 
-            <div className="space-y-2 pt-2 text-left border-t border-white/10 text-xs">
-              <div className="flex items-center gap-2 text-gray-300">
-                <GraduationCap className="w-4 h-4 text-[#B600A8] shrink-0" />
+            <div className="space-y-2 pt-2 text-left border-t border-outline text-xs">
+              <div className="flex items-center gap-2 text-muted">
+                <GraduationCap className="w-4 h-4 text-jade shrink-0" />
                 <span className="truncate">{formData.education}</span>
               </div>
-              <div className="flex items-center gap-2 text-gray-300">
-                <Award className="w-4 h-4 text-emerald-400 shrink-0" />
+              <div className="flex items-center gap-2 text-muted">
+                <Award className="w-4 h-4 text-jade shrink-0" />
                 <span>{formData.specialization}</span>
               </div>
             </div>
 
-            <p className="text-[11px] text-gray-400 italic line-clamp-3 text-left pt-2 border-t border-white/5">
+            <p className="text-[11px] text-muted italic line-clamp-3 text-left pt-2 border-t border-outline">
               "{formData.bio}"
             </p>
           </div>

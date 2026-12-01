@@ -39,7 +39,7 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({ text, className = ''
   return (
     <p
       ref={containerRef}
-      className={`text-[#D7E2EA] font-medium text-center leading-relaxed max-w-[560px] text-[clamp(1rem,2vw,1.35rem)] flex flex-wrap justify-center ${className}`}
+      className={`text-champagne font-medium text-center leading-relaxed max-w-[560px] text-[clamp(1rem,2vw,1.35rem)] flex flex-wrap justify-center ${className}`}
     >
       {characters.map((char, i) => {
         const start = i / amount;

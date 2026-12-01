@@ -43,15 +43,15 @@ export const AdminLogin: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#08080C] text-[#E2E8F0] font-sans flex flex-col justify-center items-center px-4 relative overflow-hidden admin-bg-grid">
+    <div className="min-h-screen bg-canvas text-champagne font-sans flex flex-col justify-center items-center px-4 relative overflow-hidden admin-bg-grid">
       {/* Background Ambient Glow Orbs */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-[#B600A8]/20 blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-[#6366F1]/15 blur-3xl pointer-events-none"></div>
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-surface-raised/40 blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-surface-raised/40 blur-3xl pointer-events-none"></div>
 
       {/* Back to Public Site Launcher */}
       <a
         href="/"
-        className="absolute top-6 left-6 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-gray-400 hover:text-white transition-colors bg-white/5 border border-white/10 px-4 py-2 rounded-xl backdrop-blur-md"
+        className="absolute top-6 left-6 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-muted hover:text-champagne transition-colors bg-champagne/5 border border-outline px-4 py-2 rounded-xl backdrop-blur-md"
       >
         <ArrowLeft className="w-4 h-4" /> Public Portfolio
       </a>
@@ -60,27 +60,27 @@ export const AdminLogin: React.FC = () => {
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="w-full max-w-md bg-[#121218]/90 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl relative z-10 space-y-6"
+        className="w-full max-w-md bg-surface backdrop-blur-xl border border-outline rounded-3xl p-8 shadow-sm relative z-10 space-y-6"
       >
         {/* Header / Brand Icon */}
         <div className="flex flex-col items-center text-center">
-          <div className="p-4 rounded-2xl bg-gradient-to-br from-[#B600A8] via-[#8B5CF6] to-[#06B6D4] text-white mb-4 shadow-xl shadow-[#B600A8]/25 border border-white/10">
+          <div className="p-4 rounded-2xl bg-jade text-ink mb-4 shadow-sm shadow-jade/25 border border-outline">
             <Shield className="w-8 h-8" />
           </div>
-          <span className="text-[10px] uppercase font-bold text-[#E266DA] tracking-widest px-2.5 py-0.5 rounded-full bg-[#B600A8]/20 border border-[#B600A8]/40 mb-1">
+          <span className="text-[10px] uppercase font-bold text-jade tracking-widest px-2.5 py-0.5 rounded-full bg-jade/20 border border-jade/40 mb-1">
             Restricted Access
           </span>
-          <h1 className="text-2xl font-black text-white uppercase tracking-tight">
+          <h1 className="text-2xl font-black text-champagne uppercase tracking-tight">
             Admin Authentication
           </h1>
-          <p className="text-xs text-gray-400 mt-1 font-light">
+          <p className="text-xs text-muted mt-1 font-light">
             Private management portal for {about.name || 'P. Harsha Siddhartha'}
           </p>
         </div>
 
         {error && (
-          <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-center gap-3">
-            <ShieldAlert className="w-5 h-5 flex-shrink-0 text-red-400" />
+          <div className="p-4 rounded-2xl bg-error/10 border border-error-ink/30 text-error-ink text-xs flex items-center gap-3">
+            <ShieldAlert className="w-5 h-5 flex-shrink-0 text-error-ink" />
             <span>{error}</span>
           </div>
         )}
@@ -88,8 +88,8 @@ export const AdminLogin: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Username Input */}
           <div>
-            <label className="block text-xs uppercase tracking-wider text-gray-300 font-semibold mb-2 flex items-center gap-2">
-              <User className="w-3.5 h-3.5 text-[#B600A8]" /> Admin Username
+            <label className="block text-xs uppercase tracking-wider text-muted font-semibold mb-2 flex items-center gap-2">
+              <User className="w-3.5 h-3.5 text-jade" /> Admin Username
             </label>
             <div className="relative">
               <input
@@ -97,7 +97,7 @@ export const AdminLogin: React.FC = () => {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Enter admin username"
-                className="w-full pl-4 pr-4 py-3 rounded-xl bg-[#181820] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-[#B600A8] text-sm transition-all"
+                className="w-full pl-4 pr-4 py-3 rounded-xl bg-canvas border border-outline text-champagne placeholder-muted focus:outline-none focus:border-jade text-sm transition-all"
                 required
                 disabled={isSubmitting}
                 autoComplete="username"
@@ -107,8 +107,8 @@ export const AdminLogin: React.FC = () => {
 
           {/* Password Input */}
           <div>
-            <label className="block text-xs uppercase tracking-wider text-gray-300 font-semibold mb-2 flex items-center gap-2">
-              <Lock className="w-3.5 h-3.5 text-[#B600A8]" /> Admin Password
+            <label className="block text-xs uppercase tracking-wider text-muted font-semibold mb-2 flex items-center gap-2">
+              <Lock className="w-3.5 h-3.5 text-jade" /> Admin Password
             </label>
             <div className="relative">
               <input
@@ -116,7 +116,7 @@ export const AdminLogin: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter admin password"
-                className="w-full pl-4 pr-12 py-3 rounded-xl bg-[#181820] border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-[#B600A8] text-sm transition-all"
+                className="w-full pl-4 pr-12 py-3 rounded-xl bg-canvas border border-outline text-champagne placeholder-muted focus:outline-none focus:border-jade text-sm transition-all"
                 required
                 disabled={isSubmitting}
                 autoComplete="current-password"
@@ -124,7 +124,7 @@ export const AdminLogin: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-3 text-gray-400 hover:text-white transition-colors cursor-pointer"
+                className="absolute right-3.5 top-3 text-muted hover:text-champagne transition-colors cursor-pointer"
                 disabled={isSubmitting}
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -135,11 +135,11 @@ export const AdminLogin: React.FC = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#B600A8] to-[#8B5CF6] text-white font-semibold uppercase tracking-widest text-xs hover:opacity-90 transition-all shadow-xl shadow-[#B600A8]/25 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
+            className="w-full py-3.5 rounded-2xl bg-jade text-ink font-semibold uppercase tracking-widest text-xs hover:opacity-90 transition-all shadow-sm shadow-jade/25 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
           >
             {isSubmitting ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-white" />
+                <Loader2 className="w-4 h-4 animate-spin text-ink" />
                 <span>Authenticating...</span>
               </>
             ) : (

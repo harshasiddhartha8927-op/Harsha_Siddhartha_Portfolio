@@ -65,7 +65,7 @@ export const MarqueeSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#0C0C0C] pt-24 sm:pt-32 md:pt-40 pb-10 overflow-hidden"
+      className="relative bg-canvas pt-24 sm:pt-32 md:pt-40 pb-10 overflow-hidden"
     >
       <div className="flex flex-col gap-3">
         {/* Row 1: Moves RIGHT on scroll */}
@@ -77,7 +77,7 @@ export const MarqueeSection: React.FC = () => {
           {row1Images.map((src, index) => (
             <div
               key={`row1-${index}`}
-              className="w-[300px] h-[190px] sm:w-[360px] sm:h-[230px] md:w-[420px] md:h-[270px] flex-shrink-0 rounded-2xl overflow-hidden shadow-lg bg-[#141414]"
+              className="w-[300px] h-[190px] sm:w-[360px] sm:h-[230px] md:w-[420px] md:h-[270px] flex-shrink-0 rounded-2xl overflow-hidden shadow-sm bg-surface"
             >
               <img
                 src={src}
@@ -98,7 +98,7 @@ export const MarqueeSection: React.FC = () => {
           {row2Images.map((src, index) => (
             <div
               key={`row2-${index}`}
-              className="w-[300px] h-[190px] sm:w-[360px] sm:h-[230px] md:w-[420px] md:h-[270px] flex-shrink-0 rounded-2xl overflow-hidden shadow-lg bg-[#141414]"
+              className="w-[300px] h-[190px] sm:w-[360px] sm:h-[230px] md:w-[420px] md:h-[270px] flex-shrink-0 rounded-2xl overflow-hidden shadow-sm bg-surface"
             >
               <img
                 src={src}

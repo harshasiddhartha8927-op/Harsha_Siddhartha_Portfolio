@@ -20,7 +20,7 @@ export const HeroSection: React.FC = () => {
   ];
 
   return (
-    <section className="relative h-screen w-full flex flex-col justify-between overflow-x-clip bg-[#0C0C0C]">
+    <section className="relative h-screen w-full flex flex-col justify-between overflow-x-clip bg-canvas">
       {/* 1. Navbar */}
       <FadeIn delay={0} y={-20} className="w-full z-30">
         <nav className="w-full flex items-center justify-between px-6 md:px-10 pt-6 md:pt-8">
@@ -28,7 +28,7 @@ export const HeroSection: React.FC = () => {
             <a
               key={item.label}
               href={item.href}
-              className="text-[#D7E2EA] font-medium uppercase tracking-wider text-xs sm:text-sm md:text-lg lg:text-[1.4rem] transition-opacity duration-200 hover:opacity-70"
+              className="text-champagne font-medium uppercase tracking-wider text-xs sm:text-sm md:text-lg lg:text-[1.4rem] transition-opacity duration-150 hover:text-jade"
             >
               {item.label}
             </a>
@@ -58,7 +58,7 @@ export const HeroSection: React.FC = () => {
             <img
               src={portraitUrl}
               alt={about.name}
-              className="w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px] h-auto object-contain pointer-events-none drop-shadow-2xl"
+              className="w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px] h-auto object-contain pointer-events-none drop-shadow-sm"
             />
           </Magnet>
         </FadeIn>
@@ -69,10 +69,10 @@ export const HeroSection: React.FC = () => {
         {/* Left Text */}
         <FadeIn delay={0.35} y={20}>
           <div className="flex flex-col">
-            <span className="text-[#D7E2EA]/60 font-medium uppercase text-[10px] sm:text-xs tracking-widest">
+            <span className="text-muted font-medium uppercase text-[10px] sm:text-xs tracking-widest">
               {about.education} &bull; {about.specialization}
             </span>
-            <p className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug text-[clamp(0.75rem,1.4vw,1.4rem)] max-w-[170px] sm:max-w-[230px] md:max-w-[280px]">
+            <p className="text-champagne font-light uppercase tracking-wide leading-snug text-[clamp(0.75rem,1.4vw,1.4rem)] max-w-[170px] sm:max-w-[230px] md:max-w-[280px]">
               a computer science &amp; generative ai developer crafting striking projects
             </p>
           </div>

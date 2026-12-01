@@ -23,7 +23,7 @@ export const AboutSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="relative min-h-screen w-full bg-[#0C0C0C] px-5 sm:px-8 md:px-10 py-20 flex flex-col justify-center items-center overflow-hidden"
+      className="relative min-h-screen w-full bg-canvas px-5 sm:px-8 md:px-10 py-20 flex flex-col justify-center items-center overflow-hidden"
     >
       {/* Decorative 3D images in 4 corners */}
       <FadeIn
@@ -36,7 +36,7 @@ export const AboutSection: React.FC = () => {
         <img
           src={moonIcon}
           alt="3D Moon"
-          className="w-[120px] sm:w-[160px] md:w-[210px] h-auto object-contain drop-shadow-xl opacity-90 hover:scale-105 transition-transform"
+          className="w-[120px] sm:w-[160px] md:w-[210px] h-auto object-contain drop-shadow-sm opacity-90 hover:scale-105 transition-transform"
         />
       </FadeIn>
 
@@ -50,7 +50,7 @@ export const AboutSection: React.FC = () => {
         <img
           src={p59Icon}
           alt="3D Shape"
-          className="w-[100px] sm:w-[140px] md:w-[180px] h-auto object-contain drop-shadow-xl opacity-90 hover:scale-105 transition-transform"
+          className="w-[100px] sm:w-[140px] md:w-[180px] h-auto object-contain drop-shadow-sm opacity-90 hover:scale-105 transition-transform"
         />
       </FadeIn>
 
@@ -64,7 +64,7 @@ export const AboutSection: React.FC = () => {
         <img
           src={legoIcon}
           alt="3D Lego"
-          className="w-[120px] sm:w-[160px] md:w-[210px] h-auto object-contain drop-shadow-xl opacity-90 hover:scale-105 transition-transform"
+          className="w-[120px] sm:w-[160px] md:w-[210px] h-auto object-contain drop-shadow-sm opacity-90 hover:scale-105 transition-transform"
         />
       </FadeIn>
 
@@ -78,7 +78,7 @@ export const AboutSection: React.FC = () => {
         <img
           src={group134Icon}
           alt="3D Group"
-          className="w-[130px] sm:w-[170px] md:w-[220px] h-auto object-contain drop-shadow-xl opacity-90 hover:scale-105 transition-transform"
+          className="w-[130px] sm:w-[170px] md:w-[220px] h-auto object-contain drop-shadow-sm opacity-90 hover:scale-105 transition-transform"
         />
       </FadeIn>
 
@@ -86,8 +86,8 @@ export const AboutSection: React.FC = () => {
       <div className="flex flex-col items-center justify-center z-20 w-full max-w-4xl text-center my-auto">
         {/* Subtitle Badge */}
         <FadeIn delay={0} y={20}>
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1A1A1A] border border-[#D7E2EA]/20 text-[#D7E2EA] text-xs uppercase tracking-widest mb-6">
-            <span className="w-2 h-2 rounded-full bg-[#B600A8] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-raised border border-outline text-champagne text-xs uppercase tracking-widest mb-6">
+            <span className="w-2 h-2 rounded-full bg-jade animate-pulse" />
             {about.name} &bull; {about.education} ({about.specialization})
           </div>
         </FadeIn>
