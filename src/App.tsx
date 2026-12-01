@@ -9,6 +9,7 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { FooterSection } from './components/FooterSection';
 import { ContactPage } from './components/ContactPage';
 import { NotFoundPage } from './components/NotFoundPage';
+import { ContactTransitionProvider } from './components/ContactTransition';
 
 // Admin Components
 import { AdminLogin } from './admin/AdminLogin';
@@ -39,6 +40,7 @@ export function App() {
   return (
     <PortfolioProvider>
       <BrowserRouter>
+        <ContactTransitionProvider>
         <Routes>
           {/* Public Portfolio Route */}
           <Route path="/" element={<PublicPortfolio />} />
@@ -66,6 +68,7 @@ export function App() {
           {/* Fallback Catch-All Page Not Found */}
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+        </ContactTransitionProvider>
       </BrowserRouter>
     </PortfolioProvider>
   );

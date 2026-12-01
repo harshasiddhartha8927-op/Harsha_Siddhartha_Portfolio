@@ -140,7 +140,7 @@ export const ContactPage: React.FC = () => {
             <div className="inline-flex p-3.5 rounded-2xl bg-jade text-ink shadow-sm shadow-jade/20 border border-outline mb-1">
               <Mail className="w-7 h-7" />
             </div>
-            <h1 className="hero-heading font-black uppercase text-3xl sm:text-4xl md:text-5xl tracking-tight text-champagne leading-none">
+            <h1 data-contact-heading tabIndex={-1} className="hero-heading font-black uppercase text-3xl sm:text-4xl md:text-5xl tracking-tight text-champagne leading-none">
               Get In Touch
             </h1>
             <p className="text-xs sm:text-sm text-muted max-w-md mx-auto font-light leading-relaxed">

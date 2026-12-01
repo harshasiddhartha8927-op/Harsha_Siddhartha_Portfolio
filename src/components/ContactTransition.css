@@ -1,0 +1,83 @@
+.contact-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: progress;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+.contact-transition__backdrop,
+.contact-transition__flight,
+.contact-transition__paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.contact-transition__backdrop {
+  background: rgb(var(--color-canvas));
+  opacity: 0;
+}
+
+.contact-transition__flight {
+  overflow: visible;
+}
+
+.contact-transition__trail {
+  fill: none;
+  stroke: rgb(var(--color-jade));
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 10;
+  opacity: 0.8;
+}
+
+.contact-transition__plane {
+  opacity: 0;
+}
+
+.contact-transition__wing-top {
+  fill: rgb(var(--color-champagne));
+}
+
+.contact-transition__wing-bottom {
+  fill: rgb(var(--color-light-container));
+}
+
+.contact-transition__fold {
+  fill: rgb(var(--color-canvas) / 0.24);
+}
+
+.contact-transition__crease {
+  fill: none;
+  stroke: rgb(var(--color-canvas) / 0.18);
+  stroke-width: 0.45;
+  stroke-linejoin: round;
+}
+
+.contact-transition__paper {
+  opacity: 0;
+  background: rgb(var(--color-champagne));
+  box-shadow: 0 28px 75px rgb(var(--color-canvas) / 0.4);
+  will-change: transform;
+  /* The diagonal folds connect the enlarged plane to the full sheet. */
+  background-image:
+    linear-gradient(158deg, transparent 49.85%, rgb(var(--color-canvas) / 0.06) 50%, transparent 50.2%),
+    linear-gradient(22deg, transparent 49.8%, rgb(var(--color-canvas) / 0.035) 50%, transparent 50.3%),
+    linear-gradient(115deg, rgb(var(--color-light-container) / 0.35), transparent 54%);
+}
+
+.contact-transition__paper-fold {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 38px;
+  background: linear-gradient(to bottom, transparent, rgb(var(--color-canvas) / 0.06));
+  border-bottom: 1px solid rgb(var(--color-canvas) / 0.12);
+}
