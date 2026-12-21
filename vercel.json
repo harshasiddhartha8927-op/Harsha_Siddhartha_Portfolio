@@ -3,7 +3,8 @@
   "framework": "vite",
   "git": {
     "deploymentEnabled": {
-      "codex/portfolio-security-guide": false
+      "codex/portfolio-security-guide": false,
+      "main": false
     }
   },
   "installCommand": "npm ci",

@@ -10,7 +10,7 @@ Use Node.js 24 for local development, CI, and hosting. See [the security audit](
 
 Run `npm run test:server`, `npm run build`, and `npm run check:secrets -- --history --bundle`. Use `node scripts/generate-password-hash.js` for a hidden password prompt with no default or plaintext logging. Do not pass passwords as command-line arguments.
 
-Automatic Vercel deployments are disabled for `codex/portfolio-security-guide` through the branch-specific `git.deploymentEnabled` setting in `vercel.json`. Pushing this preparation branch does not authorize a release. Complete the production checklist and obtain deployment approval before releasing; this rule does not disable other branches.
+Automatic Vercel deployments are disabled for `main` and `codex/portfolio-security-guide` through the branch-specific `git.deploymentEnabled` setting in `vercel.json`. Publishing code to either branch does not authorize a release. Complete the production checklist and obtain deployment approval before releasing; these rules do not disable other branches.
 
 ## Server environments and portfolio data
 
