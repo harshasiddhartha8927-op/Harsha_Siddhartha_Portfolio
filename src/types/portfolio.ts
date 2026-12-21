@@ -82,3 +82,27 @@ export interface ContactInfo {
   linkedin: string;
   twitter?: string;
 }
+
+export interface PortfolioData {
+  about: AboutInfo;
+  skills: Skill[];
+  services: Service[];
+  projects: Project[];
+  contact: ContactInfo;
+}
+
+export type PortfolioSection = keyof PortfolioData;
+export type PortfolioAction = 'create' | 'update' | 'delete' | 'toggleStatus' | 'toggleFeatured' | 'move';
+export interface PortfolioMutation {
+  section: PortfolioSection;
+  action: PortfolioAction;
+  id?: string;
+  data?: unknown;
+  direction?: 'up' | 'down';
+}
+
+export interface PortfolioSnapshot {
+  data: PortfolioData;
+  revision: number;
+  updatedAt: string | null;
+}

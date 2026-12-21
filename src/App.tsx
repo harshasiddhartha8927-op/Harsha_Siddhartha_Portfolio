@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { PortfolioProvider } from './context/PortfolioContext';
+import { PortfolioDataBoundary } from './components/PortfolioDataBoundary';
 import { HeroSection } from './components/HeroSection';
+import { shouldPlayCharacterIntro } from './components/CharacterIntro';
 import { MarqueeSection } from './components/MarqueeSection';
 import { AboutSection } from './components/AboutSection';
 import { SkillsSection } from './components/SkillsSection';
@@ -23,30 +26,34 @@ import { AdminAbout } from './admin/AdminAbout';
 import { AdminContact } from './admin/AdminContact';
 
 function PublicPortfolio() {
+  const [introActive, setIntroActive] = useState(shouldPlayCharacterIntro);
+
   return (
     <div className="bg-canvas text-champagne font-kanit overflow-x-clip w-full min-h-screen selection:bg-jade selection:text-ink">
-      <HeroSection />
-      <MarqueeSection />
-      <AboutSection />
-      <SkillsSection />
-      <ServicesSection />
-      <ProjectsSection />
-      <FooterSection />
+      <HeroSection onIntroActiveChange={setIntroActive} />
+      <div inert={introActive}>
+        <MarqueeSection />
+        <AboutSection />
+        <SkillsSection />
+        <ServicesSection />
+        <ProjectsSection />
+        <FooterSection />
+      </div>
     </div>
   );
 }
 
 export function App() {
   return (
-    <PortfolioProvider>
-      <BrowserRouter>
+    <BrowserRouter>
+      <PortfolioProvider>
         <ContactTransitionProvider>
         <Routes>
           {/* Public Portfolio Route */}
-          <Route path="/" element={<PublicPortfolio />} />
+          <Route path="/" element={<PortfolioDataBoundary><PublicPortfolio /></PortfolioDataBoundary>} />
 
           {/* Dedicated Contact Page Route */}
-          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/contact" element={<PortfolioDataBoundary><ContactPage /></PortfolioDataBoundary>} />
 
           {/* Admin Login Route */}
           <Route path="/admin/login" element={<AdminLogin />} />
@@ -69,8 +76,8 @@ export function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
         </ContactTransitionProvider>
-      </BrowserRouter>
-    </PortfolioProvider>
+      </PortfolioProvider>
+    </BrowserRouter>
   );
 }
 

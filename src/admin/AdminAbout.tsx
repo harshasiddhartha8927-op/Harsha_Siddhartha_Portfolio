@@ -11,9 +11,10 @@ export const AdminAbout: React.FC = () => {
   const [formData, setFormData] = useState<AboutInfo>(about);
   const [savedSuccess, setSavedSuccess] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    updateAbout(formData);
+    setSavedSuccess(false);
+    if (!await updateAbout(formData)) return;
     setSavedSuccess(true);
     setTimeout(() => setSavedSuccess(false), 3500);
   };
@@ -49,7 +50,7 @@ export const AdminAbout: React.FC = () => {
           >
             <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-jade" />
             <span className="font-medium">
-              Profile information successfully updated! Public portfolio updated live.
+              Profile information saved to MongoDB. Public portfolio refresh requested.
             </span>
           </motion.div>
         )}

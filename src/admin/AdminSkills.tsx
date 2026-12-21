@@ -29,17 +29,17 @@ export const AdminSkills: React.FC = () => {
     return s.category === activeCategory;
   });
 
-  const handleAddSkill = (e: React.FormEvent) => {
+  const handleAddSkill = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newSkillName.trim()) return;
 
-    addSkill({
+    const saved = await addSkill({
       name: newSkillName.trim(),
       category: newSkillCategory,
       level: newSkillLevel,
       featured: true,
     });
-
+    if (!saved) return;
     setNewSkillName('');
   };
 
@@ -50,12 +50,13 @@ export const AdminSkills: React.FC = () => {
     setEditLevel(skill.level || 'Advanced');
   };
 
-  const saveEdit = (id: string) => {
-    updateSkill(id, {
+  const saveEdit = async (id: string) => {
+    const saved = await updateSkill(id, {
       name: editName,
       category: editCategory,
       level: editLevel,
     });
+    if (!saved) return;
     setEditingId(null);
   };
 

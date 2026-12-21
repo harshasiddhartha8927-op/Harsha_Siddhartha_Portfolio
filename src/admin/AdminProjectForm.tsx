@@ -128,7 +128,7 @@ export const AdminProjectForm: React.FC = () => {
     setFeatureItems(featureItems.filter((_, i) => i !== index));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.category || !formData.shortDescription) {
       setError('Please fill in all required fields (Name, Category, Short Description).');
@@ -169,13 +169,11 @@ export const AdminProjectForm: React.FC = () => {
       videoUrl: formData.videoUrl || '',
     };
 
-    if (isEditing && id) {
-      updateProject(id, finalProjectData);
-    } else {
-      addProject(finalProjectData);
-    }
-
-    navigate('/admin/projects');
+    setError('');
+    const saved = isEditing && id
+      ? await updateProject(id, finalProjectData)
+      : await addProject(finalProjectData);
+    if (saved) navigate('/admin/projects');
   };
 
   return (

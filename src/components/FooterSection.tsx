@@ -5,6 +5,7 @@ import { ContactButton } from './ContactButton';
 import { usePortfolio } from '../context/PortfolioContext';
 import { ArrowUp, Mail } from 'lucide-react';
 import { BorderGlow } from './BorderGlow';
+import { BrandLogo } from './BrandLogo';
 
 export const FooterSection: React.FC = () => {
   const { about, contact } = usePortfolio();
@@ -34,6 +35,9 @@ export const FooterSection: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-10 border-t border-outline items-center text-center md:text-left">
           {/* Left Column */}
           <div>
+            <Link to="/" className="inline-flex mb-4" aria-label="P. Harsha Siddhartha — home">
+              <BrandLogo className="h-16 w-16" alt="" />
+            </Link>
             <h3 className="font-bold text-lg uppercase tracking-wider text-champagne">
               {about.name}
             </h3>

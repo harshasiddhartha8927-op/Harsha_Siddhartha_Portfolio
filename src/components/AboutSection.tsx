@@ -16,9 +16,7 @@ export const AboutSection: React.FC = () => {
   const group134Icon =
     'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png';
 
-  const fullAboutText =
-    about.bio ||
-    "With a strong foundation in Computer Science and Engineering and specialization in Generative AI, i focus on frontend, backend, and intelligent web applications that solve real-world problems. Let's build something incredible together!";
+  const fullAboutText = about.bio;
 
   return (
     <section

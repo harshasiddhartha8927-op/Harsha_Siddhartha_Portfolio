@@ -5,13 +5,13 @@ import { ArcList } from './ArcList';
 import { usePortfolio } from '../context/PortfolioContext';
 import { X, ExternalLink } from 'lucide-react';
 import { BorderGlow } from './BorderGlow';
-import type { Project } from '../types/portfolio';
 
 export const ProjectsSection: React.FC = () => {
   const { projects } = usePortfolio();
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const publishedProjects = projects.filter((p) => p.status === 'published');
+  const selectedProject = publishedProjects.find(project => project.id === selectedId);
 
   return (
     <section
@@ -28,7 +28,7 @@ export const ProjectsSection: React.FC = () => {
       {/* Arc List Project Showcase */}
       <ArcList
         projects={publishedProjects}
-        onOpenDetails={(p) => setSelectedProject(p)}
+        onOpenDetails={(p) => setSelectedId(p.id)}
       />
 
       {/* Project Details Modal */}
@@ -55,7 +55,7 @@ export const ProjectsSection: React.FC = () => {
                 <div className="relative text-champagne p-6 sm:p-10 max-h-[90vh] overflow-y-auto">
               {/* Close Button */}
               <button
-                onClick={() => setSelectedProject(null)}
+                onClick={() => setSelectedId(null)}
                 className="absolute top-6 right-6 p-2 rounded-full bg-surface-raised text-champagne hover:bg-surface-high transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />

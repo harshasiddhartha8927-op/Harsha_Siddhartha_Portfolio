@@ -1,0 +1,47 @@
+name: Portfolio security
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check:secrets -- --history
+      - run: npm run test:server
+      - name: Validate synthetic release configuration
+        run: |
+          node --input-type=module <<'JS'
+          import bcrypt from 'bcryptjs';
+          process.env.ADMIN_PASSWORD_HASH = await bcrypt.hash('test-only-ci-password', 10);
+          await import('./scripts/check-release.mjs');
+          JS
+        env:
+          NODE_ENV: production
+          PORTFOLIO_ENV: production
+          APP_ORIGIN: https://portfolio.example.invalid
+          MONGODB_URI: mongodb+srv://test-only:test-only@production.example.invalid/portfolio_production
+          MONGODB_DATABASE: portfolio_production
+          MONGODB_ALLOWED_HOSTS: production.example.invalid
+          ADMIN_USERNAME: test-only-admin
+          SESSION_SECRET: secure-build-canary-session-should-never-be-public
+          EMAIL_SERVICE_API_KEY: secure-build-canary-email-should-never-be-public
+          EMAIL_FROM: Portfolio <contact@example.invalid>
+      - run: npm run build
+        env:
+          SESSION_SECRET: secure-build-canary-session-should-never-be-public
+          EMAIL_SERVICE_API_KEY: secure-build-canary-email-should-never-be-public
+          MONGODB_URI: secure-build-canary-db-should-never-be-public
+      - run: npm run check:secrets -- --bundle
+        env:
+          SESSION_SECRET: secure-build-canary-session-should-never-be-public
+          EMAIL_SERVICE_API_KEY: secure-build-canary-email-should-never-be-public
+          MONGODB_URI: secure-build-canary-db-should-never-be-public
+      - run: npm audit --audit-level=moderate

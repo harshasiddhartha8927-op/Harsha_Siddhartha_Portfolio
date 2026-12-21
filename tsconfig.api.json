@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "es2023", "module": "NodeNext", "moduleResolution": "NodeNext",
+    "lib": ["ES2023"], "types": ["node"], "strict": true,
+    "allowJs": true, "checkJs": false, "skipLibCheck": true,
+    "verbatimModuleSyntax": true, "noEmit": true
+  },
+  "include": ["api/**/*.ts", "api/**/*.mjs", "src/types/portfolio.ts", "src/data/portfolioData.ts"]
+}

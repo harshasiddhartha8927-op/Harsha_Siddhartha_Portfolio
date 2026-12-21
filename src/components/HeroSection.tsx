@@ -1,88 +1,75 @@
-import React from 'react';
-import { FadeIn } from './FadeIn';
-import { Magnet } from './Magnet';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ContactButton } from './ContactButton';
+import { BrandLogo } from './BrandLogo';
+import { CharacterIntro, shouldPlayCharacterIntro } from './CharacterIntro';
+import type { IntroPhase } from './CharacterIntro';
 import { usePortfolio } from '../context/PortfolioContext';
+import './HeroSection.css';
 
-export const HeroSection: React.FC = () => {
+const navItems = [
+  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Services', href: '#services' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export function HeroSection({ onIntroActiveChange }: { onIntroActiveChange: (active: boolean) => void }) {
   const { about } = usePortfolio();
+  const [phase, setPhase] = useState<IntroPhase>(() => shouldPlayCharacterIntro() ? 'intro' : 'ready');
+  const [animateReveal] = useState(() => phase === 'intro');
+  const heroRef = useRef<HTMLElement>(null);
+  const artRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const revealed = phase !== 'intro';
+  const busy = phase !== 'ready';
+  const duration = animateReveal && busy ? 0.85 : 0;
+  const entrance = (delay: number) => ({ duration, delay: duration ? delay : 0, ease: [0.22, 1, 0.36, 1] as const });
 
-  const portraitUrl =
-    about.avatarUrl ||
-    'https://shrug-person-78902957.figma.site/_components/v2/d24c01ad3a56fc65e942a1f501eb73db42d7cf9a/Rectangle_40443.81459862.png';
-
-  const navItems = [
-    { label: 'About', href: '#about' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Services', href: '#services' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Contact', href: '#contact' },
-  ];
+  useLayoutEffect(() => { onIntroActiveChange(busy); }, [busy, onIntroActiveChange]);
 
   return (
-    <section className="relative h-screen w-full flex flex-col justify-between overflow-x-clip bg-canvas">
-      {/* 1. Navbar */}
-      <FadeIn delay={0} y={-20} className="w-full z-30">
-        <nav className="w-full flex items-center justify-between px-6 md:px-10 pt-6 md:pt-8">
-          {navItems.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className="text-champagne font-medium uppercase tracking-wider text-xs sm:text-sm md:text-lg lg:text-[1.4rem] transition-opacity duration-150 hover:text-jade"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-      </FadeIn>
-
-      {/* 2. Hero Heading */}
-      <div className="w-full overflow-hidden z-0">
-        <FadeIn delay={0.15} y={40}>
-          <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-center text-[13vw] sm:text-[14vw] md:text-[15.5vw] lg:text-[17vw] mt-6 sm:mt-4 md:-mt-5 select-none">
-            Hi, i&apos;m harsha
-          </h1>
-        </FadeIn>
-      </div>
-
-      {/* 3. Hero Portrait with Magnet effect */}
-      <div className="absolute left-1/2 -translate-x-1/2 z-10 top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0 pointer-events-auto">
-        <FadeIn delay={0.6} y={30}>
-          <Magnet
-            padding={150}
-            strength={3}
-            activeTransition="transform 0.3s ease-out"
-            inactiveTransition="transform 0.6s ease-in-out"
-            className="flex justify-center items-end"
-          >
-            <img
-              src={portraitUrl}
-              alt={about.name}
-              className="w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px] h-auto object-contain pointer-events-none drop-shadow-sm"
-            />
-          </Magnet>
-        </FadeIn>
-      </div>
-
-      {/* 4. Bottom Bar */}
-      <div className="w-full flex items-end justify-between px-6 md:px-10 pb-7 sm:pb-8 md:pb-10 z-20 mt-auto">
-        {/* Left Text */}
-        <FadeIn delay={0.35} y={20}>
-          <div className="flex flex-col">
-            <span className="text-muted font-medium uppercase text-[10px] sm:text-xs tracking-widest">
-              {about.education} &bull; {about.specialization}
-            </span>
-            <p className="text-champagne font-light uppercase tracking-wide leading-snug text-[clamp(0.75rem,1.4vw,1.4rem)] max-w-[170px] sm:max-w-[230px] md:max-w-[280px]">
-              a computer science &amp; generative ai developer crafting striking projects
-            </p>
+    <section ref={heroRef} className="portfolio-hero bg-canvas" aria-label="Introduction" data-intro-phase={phase}>
+      <CharacterIntro phase={phase} onPhaseChange={setPhase} heroRef={heroRef} artRef={artRef} headingRef={headingRef} name={about.name} />
+      <motion.header className="portfolio-hero__header" inert={busy} initial={false}
+        animate={{ opacity: revealed ? 1 : 0, y: revealed ? 0 : -28 }} transition={entrance(0.7)}>
+        <nav className="portfolio-hero__nav" aria-label="Portfolio navigation">
+          <a href="/" className="portfolio-hero__brand" aria-label="P. Harsha Siddhartha — home">
+            <BrandLogo className="h-16 w-16" alt="" />
+          </a>
+          <div className="portfolio-hero__nav-links">
+            {navItems.map((item, index) => (
+              <motion.a key={item.label} href={item.href} initial={false}
+                animate={{ opacity: revealed ? 1 : 0, y: revealed ? 0 : -10 }} transition={entrance(0.8 + index * 0.07)}>
+                {item.label}
+              </motion.a>
+            ))}
           </div>
-        </FadeIn>
-
-        {/* Right Contact Button */}
-        <FadeIn delay={0.5} y={20}>
-          <ContactButton href="/contact" />
-        </FadeIn>
+        </nav>
+      </motion.header>
+      <div className="portfolio-hero__body">
+        <div className="portfolio-hero__copy" inert={busy}>
+          <motion.p className="portfolio-hero__education" initial={false}
+            animate={{ opacity: revealed ? 1 : 0, x: revealed ? 0 : -36 }} transition={entrance(0.4)}>
+            {about.education}
+          </motion.p>
+          <motion.h1 ref={headingRef} tabIndex={-1} className="portfolio-hero__title hero-heading" initial={false}
+            animate={{ opacity: revealed ? 1 : 0, x: revealed ? 0 : -54 }} transition={entrance(0.5)}>
+            Hi, I&apos;m <span>{about.name}</span>
+          </motion.h1>
+          <motion.div initial={false} animate={{ opacity: revealed ? 1 : 0, x: revealed ? 0 : -40 }} transition={entrance(0.65)}>
+            <p className="portfolio-hero__specialization">{about.title || about.specialization}</p>
+            <p className="portfolio-hero__description">{about.subtitle || about.careerGoal}</p>
+          </motion.div>
+          <motion.div className="portfolio-hero__action" initial={false}
+            animate={{ opacity: revealed ? 1 : 0, x: revealed ? 0 : -24 }} transition={entrance(1.15)}>
+            <ContactButton href="/contact" />
+            <a className="portfolio-hero__projects" href="#projects">View projects</a>
+          </motion.div>
+        </div>
+        <div ref={artRef} className="portfolio-hero__art" aria-hidden="true" />
       </div>
     </section>
   );
-};
+}

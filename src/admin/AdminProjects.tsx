@@ -43,9 +43,9 @@ export const AdminProjects: React.FC = () => {
     return matchesStatus && matchesSearch;
   });
 
-  const handleDeleteConfirm = () => {
+  const handleDeleteConfirm = async () => {
     if (deleteTargetId) {
-      deleteProject(deleteTargetId);
+      if (!await deleteProject(deleteTargetId)) return;
       setDeleteTargetId(null);
     }
   };

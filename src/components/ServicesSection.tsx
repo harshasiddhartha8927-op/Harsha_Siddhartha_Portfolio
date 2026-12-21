@@ -21,6 +21,7 @@ export const ServicesSection: React.FC = () => {
       </FadeIn>
 
       {/* Services List */}
+      {publishedServices.length === 0 && <p className="text-center text-ink-muted">Services will appear here when published.</p>}
       <div className="max-w-5xl mx-auto border-t border-outline-light">
         {publishedServices.map((item, i) => {
           // Format index as two digits e.g. 01, 02, 03...

@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { usePortfolio } from '../context/PortfolioContext';
+import { PortfolioDataBoundary } from '../components/PortfolioDataBoundary';
+import { BrandLogo } from '../components/BrandLogo';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutDashboard,
@@ -12,7 +14,6 @@ import {
   Mail,
   LogOut,
   ExternalLink,
-  Shield,
   Menu,
   X,
   Clock,
@@ -22,7 +23,7 @@ import {
 } from 'lucide-react';
 
 export const AdminLayout: React.FC = () => {
-  const { isAuthenticated, isAuthLoading, logout, about, projects, skills, services } = usePortfolio();
+  const { isAuthenticated, isAuthLoading, logout, about, projects, skills, services, isSaving, saveError, clearSaveError } = usePortfolio();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -137,9 +138,7 @@ export const AdminLayout: React.FC = () => {
       {/* Mobile Top Navigation Header */}
       <div className="md:hidden bg-canvas/90 backdrop-blur-md border-b border-outline px-4 py-3 flex items-center justify-between sticky top-0 z-40">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-jade text-ink shadow-sm shadow-jade/20">
-            <Shield className="w-5 h-5" />
-          </div>
+          <BrandLogo className="h-10 w-10" />
           <div>
             <h2 className="font-bold text-champagne uppercase text-xs tracking-wider">Admin Hub</h2>
             <span className="text-[10px] text-muted block">{about.name}</span>
@@ -176,9 +175,7 @@ export const AdminLayout: React.FC = () => {
         <div>
           {/* Admin Header / Logo */}
           <div className="p-6 border-b border-outline flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-jade text-ink shadow-sm shadow-jade/25">
-              <Shield className="w-5 h-5" />
-            </div>
+            <BrandLogo className="h-10 w-10" />
             <div>
               <div className="flex items-center gap-1.5">
                 <h2 className="font-bold text-champagne uppercase text-xs tracking-widest">
@@ -316,7 +313,13 @@ export const AdminLayout: React.FC = () => {
         </header>
 
         <main className="flex-grow p-4 sm:p-6 md:p-8 max-w-7xl w-full mx-auto">
-          <Outlet />
+          {saveError && <div role="alert" className="mb-4 p-4 rounded-2xl bg-surface border border-outline text-champagne">
+            <p>{saveError}</p><button type="button" className="mt-2 text-jade underline" onClick={clearSaveError}>Dismiss</button>
+          </div>}
+          {isSaving && <p role="status" className="mb-3 text-jade text-sm">Saving changes…</p>}
+          <PortfolioDataBoundary>
+            <fieldset disabled={isSaving} className="min-w-0 border-0 p-0 m-0"><Outlet /></fieldset>
+          </PortfolioDataBoundary>
         </main>
       </div>
     </div>

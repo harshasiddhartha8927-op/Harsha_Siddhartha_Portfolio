@@ -38,6 +38,7 @@ export const SkillsSection: React.FC = () => {
         </FadeIn>
 
         {/* Skill Category Cards Grid */}
+        {skills.length === 0 && <p className="text-center text-muted">Skills will appear here when published.</p>}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {categories.map((cat, catIdx) => {
             const catSkills = skills.filter((s) => s.category === cat);

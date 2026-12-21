@@ -2,12 +2,13 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePortfolio } from '../context/PortfolioContext';
-import { Mail, ArrowLeft, Send, CheckCircle2, AlertCircle, Copy, Check, Sparkles, Loader2 } from 'lucide-react';
+import { Mail, ArrowLeft, Send, CheckCircle2, AlertCircle, Copy, Check, Loader2 } from 'lucide-react';
 import { BorderGlow } from './BorderGlow';
+import { BrandLogo } from './BrandLogo';
 
 export const ContactPage: React.FC = () => {
-  const { contact } = usePortfolio();
-  const targetEmail = contact.email || 'harshasiddhartha8927@gmail.com';
+  const { contact, about } = usePortfolio();
+  const targetEmail = contact.email;
 
   const [visitorEmail, setVisitorEmail] = useState('');
   const [subject, setSubject] = useState('');
@@ -20,6 +21,7 @@ export const ContactPage: React.FC = () => {
   const [errorMsg, setErrorMsg] = useState('');
 
   const handleCopyEmail = async () => {
+    if (!targetEmail) return;
     try {
       await navigator.clipboard.writeText(targetEmail);
       setCopied(true);
@@ -33,6 +35,7 @@ export const ContactPage: React.FC = () => {
     e.preventDefault();
     setSuccessMsg('');
     setErrorMsg('');
+    if (!targetEmail) { setErrorMsg('Contact information is not available yet.'); return; }
 
     // Client validation
     if (!visitorEmail.trim() || !visitorEmail.includes('@')) {
@@ -111,8 +114,8 @@ export const ContactPage: React.FC = () => {
         </BorderGlow>
 
         <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted">
-          <Sparkles className="w-3.5 h-3.5 text-jade" />
-          <span>Direct Contact</span>
+          <BrandLogo className="h-12 w-12" />
+          <span className="hidden sm:inline">Direct Contact</span>
         </div>
       </header>
 
@@ -169,10 +172,10 @@ export const ContactPage: React.FC = () => {
                     Portfolio Email
                   </span>
                   <a
-                    href={`mailto:${targetEmail}`}
+                    href={targetEmail ? `mailto:${targetEmail}` : undefined}
                     className="text-sm sm:text-base font-medium text-champagne hover:text-jade transition-colors truncate block"
                   >
-                    {targetEmail}
+                    {targetEmail || 'Contact information coming soon'}
                   </a>
                 </div>
               </div>
@@ -192,6 +195,7 @@ export const ContactPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
+                  disabled={!targetEmail}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs uppercase tracking-wider font-semibold text-muted hover:text-champagne transition-all cursor-pointer"
                 >
                   {copied ? (
@@ -262,6 +266,7 @@ export const ContactPage: React.FC = () => {
               </label>
               <input
                 type="email"
+                maxLength={254}
                 value={visitorEmail}
                 onChange={(e) => setVisitorEmail(e.target.value)}
                 placeholder="Enter your email address"
@@ -281,6 +286,7 @@ export const ContactPage: React.FC = () => {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="Enter subject"
+                maxLength={160}
                 className="w-full px-4 py-3.5 rounded-2xl bg-canvas border border-outline text-champagne placeholder-muted/75 focus:outline-none focus:border-jade text-sm transition-all"
                 disabled={isSubmitting}
                 required
@@ -294,6 +300,7 @@ export const ContactPage: React.FC = () => {
               </label>
               <textarea
                 rows={5}
+                maxLength={10000}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Write your message..."
@@ -318,7 +325,7 @@ export const ContactPage: React.FC = () => {
               >
                 <button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || !targetEmail}
                   className="button-primary w-full py-4 rounded-full uppercase tracking-widest text-xs sm:text-sm md:text-base cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2.5"
                 >
                   {isSubmitting ? (
@@ -354,7 +361,7 @@ export const ContactPage: React.FC = () => {
 
       {/* Footer copyright */}
       <footer className="w-full text-center py-6 text-xs text-muted font-light border-t border-outline relative z-20">
-        &copy; {new Date().getFullYear()} P. Harsha Siddhartha &mdash; Portfolio Contact Portal.
+        &copy; {new Date().getFullYear()} {about.name} &mdash; Portfolio Contact Portal.
       </footer>
     </div>
   );

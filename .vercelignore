@@ -1,0 +1,14 @@
+.env
+.env.*
+*.env
+*.env.*
+scratch
+tests
+portfolio_db_fallback.json
+.git
+.github
+docs
+*.pem
+*.key
+*.p12
+*.pfx

@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { usePortfolio } from '../context/PortfolioContext';
 import { motion } from 'framer-motion';
-import { Shield, ArrowLeft, ShieldAlert, Eye, EyeOff, User, Lock, Loader2 } from 'lucide-react';
+import { ArrowLeft, ShieldAlert, Eye, EyeOff, User, Lock, Loader2 } from 'lucide-react';
+import { BrandLogo } from '../components/BrandLogo';
 
 export const AdminLogin: React.FC = () => {
   const [username, setUsername] = useState('');
@@ -15,7 +16,9 @@ export const AdminLogin: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
-  const redirectUrl = searchParams.get('redirect') || '/admin/dashboard';
+  const requestedRedirect = searchParams.get('redirect') || '';
+  const redirectUrl = /^\/admin(?:\/[a-z0-9-]+)*$/.test(requestedRedirect) && requestedRedirect !== '/admin/login'
+    ? requestedRedirect : '/admin/dashboard';
 
   useEffect(() => {
     if (!isAuthLoading && isAuthenticated) {
@@ -64,9 +67,7 @@ export const AdminLogin: React.FC = () => {
       >
         {/* Header / Brand Icon */}
         <div className="flex flex-col items-center text-center">
-          <div className="p-4 rounded-2xl bg-jade text-ink mb-4 shadow-sm shadow-jade/25 border border-outline">
-            <Shield className="w-8 h-8" />
-          </div>
+          <BrandLogo className="h-20 w-20 mb-4" />
           <span className="text-[10px] uppercase font-bold text-jade tracking-widest px-2.5 py-0.5 rounded-full bg-jade/20 border border-jade/40 mb-1">
             Restricted Access
           </span>
@@ -101,6 +102,7 @@ export const AdminLogin: React.FC = () => {
                 required
                 disabled={isSubmitting}
                 autoComplete="username"
+                maxLength={128}
               />
             </div>
           </div>
@@ -120,6 +122,7 @@ export const AdminLogin: React.FC = () => {
                 required
                 disabled={isSubmitting}
                 autoComplete="current-password"
+                maxLength={72}
               />
               <button
                 type="button"

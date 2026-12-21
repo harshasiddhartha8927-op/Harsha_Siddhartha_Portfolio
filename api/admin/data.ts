@@ -1,82 +1,27 @@
-import type { IncomingMessage, ServerResponse } from 'http';
-import { getAuthenticatedUser } from './authHelper.js';
-import { getPortfolioData, savePortfolioData } from './dbStore.js';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import { getAuthenticatedUser } from './_authHelper.js';
+import { readPortfolio, updatePortfolioData } from './_dbStore.js';
+import { parseMutation } from './_portfolioMutations.js';
+import { sanitizeMutationMedia } from './_media.js';
+import { apiError, json, noStore, readJson, requireSameOrigin } from './_http.js';
 
-export default async function handler(req: IncomingMessage & { body?: any }, res: ServerResponse) {
-  res.setHeader('Content-Type', 'application/json');
-
-  // Verify admin authorization
-  const user = getAuthenticatedUser(req);
-  if (!user) {
-    res.statusCode = 401;
-    res.end(JSON.stringify({ error: 'Unauthorized: Session invalid or expired' }));
-    return;
-  }
-
-  // GET: Return current saved portfolio data for admin view
-  if (req.method === 'GET') {
-    try {
-      const data = await getPortfolioData();
-      res.statusCode = 200;
-      res.end(JSON.stringify({ success: true, data }));
-    } catch (err) {
-      console.error('[api/admin/data GET] Error:', err);
-      res.statusCode = 500;
-      res.end(JSON.stringify({ error: 'Failed to retrieve portfolio data' }));
+export default async function handler(req: IncomingMessage & { body?: unknown }, res: ServerResponse) {
+  noStore(res);
+  res.setHeader('Allow', 'GET, POST, PUT, PATCH, DELETE');
+  try {
+    if (!getAuthenticatedUser(req)) { json(res, 401, { success: false, error: 'Your admin session is invalid or expired.' }); return; }
+    if (req.method === 'GET') {
+      const result = await readPortfolio(false, req.headers['if-none-match'] as string | undefined);
+      res.setHeader('ETag', result.etag);
+      if (result.notModified) { res.statusCode = 304; res.end(); return; }
+      json(res, 200, { success: true, data: result.data, revision: result.revision, updatedAt: result.updatedAt });
+      return;
     }
-    return;
-  }
-
-  // POST / PUT: Save portfolio updates to persistent database
-  if (req.method === 'POST' || req.method === 'PUT') {
-    let body = req.body;
-    if (!body) {
-      body = await new Promise((resolve) => {
-        let raw = '';
-        req.on('data', (chunk) => (raw += chunk));
-        req.on('end', () => {
-          try {
-            resolve(JSON.parse(raw));
-          } catch {
-            resolve({});
-          }
-        });
-      });
-    }
-
-    try {
-      const currentData = await getPortfolioData();
-
-      // If full dataset is provided, use it; otherwise merge partial section updates
-      const updatedData = {
-        about: body.about ?? currentData.about,
-        skills: body.skills ?? currentData.skills,
-        services: body.services ?? currentData.services,
-        projects: body.projects ?? currentData.projects,
-        contact: body.contact ?? currentData.contact,
-      };
-
-      const success = await savePortfolioData(updatedData);
-
-      if (success) {
-        res.statusCode = 200;
-        res.end(JSON.stringify({
-          success: true,
-          message: 'Portfolio updates permanently saved to database',
-          data: updatedData
-        }));
-      } else {
-        res.statusCode = 500;
-        res.end(JSON.stringify({ error: 'Failed to persist portfolio data to database' }));
-      }
-    } catch (err) {
-      console.error('[api/admin/data POST] Error:', err);
-      res.statusCode = 500;
-      res.end(JSON.stringify({ error: 'Server error saving portfolio data' }));
-    }
-    return;
-  }
-
-  res.statusCode = 405;
-  res.end(JSON.stringify({ error: 'Method Not Allowed' }));
+    if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method || '')) { json(res, 405, { success: false, error: 'Method Not Allowed' }); return; }
+    requireSameOrigin(req);
+    const mutation = await sanitizeMutationMedia(parseMutation(await readJson(req)));
+    if (req.method === 'DELETE' && mutation.action !== 'delete') { json(res, 400, { success: false, error: 'DELETE requires a delete operation.' }); return; }
+    const saved = await updatePortfolioData(mutation);
+    json(res, 200, { success: true, ...saved });
+  } catch (error) { apiError(res, error); }
 }

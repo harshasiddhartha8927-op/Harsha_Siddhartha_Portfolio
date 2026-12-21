@@ -1,0 +1,12 @@
+Mode: built-in image_gen, background-extraction edit, transparent_background=true.
+Input: exact final frame from Character_peeking_and_walking_video_2f7f1074.mp4.
+Output assets: public/media/character-final-transparent.webp and .png (1280x720 RGBA).
+
+The generated result supplied only the alpha matte. Final RGB values come from
+scratch/cinematic-final.png, preserving the original character pixels. Alpha was
+normalized to opaque in the subject interior and remains antialiased at edges.
+Validation: 814419 fully transparent pixels, 101003 fully opaque pixels; zero RGB
+differences from the original frame at fully opaque subject pixels.
+
+Exact extraction prompt:
+Use case: background-extraction. Edit target: the supplied exact final frame of a 3D character video. Remove ONLY the burgundy wall/background and tiny background watermark; output a genuinely transparent PNG with alpha. Keep the same 1280x720 canvas and preserve the character at exactly the same pixel placement, crop, scale, proportions and pose: character centered approximately x=725, hair starts y=48, body extends beyond bottom y=720. Keep ALL original character detail and colors unchanged: hair, round glasses, facial expression, skin, burgundy open hoodie, lime hood lining and drawstrings, white t-shirt, black watch and dark cargo trousers with lime pocket. Hands remain in pockets. Do not redesign, regenerate, beautify, relight, move, center, enlarge, resize or extend the character. Do not invent feet or change the bottom crop. Preserve the original antialiased hair silhouette and clothing edges. The only edit is background extraction, including the open transparent gaps outside the body. No white fill, no checkerboard baked in, no shadow, no floor, no border, no extra objects. Exact frame alignment is essential for compositing over the original video.

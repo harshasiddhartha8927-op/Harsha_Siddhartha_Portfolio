@@ -29,7 +29,7 @@ export const AdminServices: React.FC = () => {
     return s.status === activeFilter;
   });
 
-  const handleAddService = (e: React.FormEvent) => {
+  const handleAddService = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newName.trim() || !newDescription.trim()) return;
 
@@ -38,14 +38,14 @@ export const AdminServices: React.FC = () => {
       .map((t) => t.trim())
       .filter((t) => t.length > 0);
 
-    addService({
+    const saved = await addService({
       name: newName.trim(),
       description: newDescription.trim(),
-      detailedDescription: newDetailedDescription.trim() || undefined,
-      tags: tagsArray.length > 0 ? tagsArray : undefined,
+      detailedDescription: newDetailedDescription.trim(),
+      tags: tagsArray,
       status: newStatus,
     });
-
+    if (!saved) return;
     setNewName('');
     setNewDescription('');
     setNewDetailedDescription('');
@@ -62,20 +62,20 @@ export const AdminServices: React.FC = () => {
     setEditStatus(service.status || 'published');
   };
 
-  const saveEdit = (id: string) => {
+  const saveEdit = async (id: string) => {
     const tagsArray = editTagsStr
       .split(',')
       .map((t) => t.trim())
       .filter((t) => t.length > 0);
 
-    updateService(id, {
+    const saved = await updateService(id, {
       name: editName.trim(),
       description: editDescription.trim(),
-      detailedDescription: editDetailedDescription.trim() || undefined,
-      tags: tagsArray.length > 0 ? tagsArray : undefined,
+      detailedDescription: editDetailedDescription.trim(),
+      tags: tagsArray,
       status: editStatus,
     });
-
+    if (!saved) return;
     setEditingId(null);
   };
 

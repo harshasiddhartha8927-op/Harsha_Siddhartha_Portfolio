@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Upload, X, Image as ImageIcon, Link as LinkIcon, ZoomIn } from 'lucide-react';
+import { MAX_IMAGE_BYTES, MAX_IMAGE_PIXELS } from '../data/mediaPolicy';
 
 interface ImageUploadInputProps {
   label: string;
@@ -23,13 +24,25 @@ export const ImageUploadInput: React.FC<ImageUploadInputProps> = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [zoomModalOpen, setZoomModalOpen] = useState(false);
+  const [uploadError, setUploadError] = useState('');
 
   const processFile = (file: File) => {
-    if (file && file.type.startsWith('image/')) {
+    setUploadError('');
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > MAX_IMAGE_BYTES) {
+      setUploadError('Choose a PNG, JPEG or WebP image, up to 2 MiB.'); return;
+    }
+    if (file) {
       const reader = new FileReader();
-      reader.onloadend = () => {
+      reader.onerror = () => setUploadError('The image could not be read.');
+      reader.onload = async () => {
         if (typeof reader.result === 'string') {
-          onChange(reader.result);
+          try {
+            const bitmap = await createImageBitmap(file);
+            const allowed = bitmap.width * bitmap.height <= MAX_IMAGE_PIXELS && bitmap.width <= 8192 && bitmap.height <= 8192;
+            bitmap.close();
+            if (!allowed) { setUploadError('Choose an image up to 16 megapixels and 8192 pixels per side.'); return; }
+            onChange(reader.result);
+          } catch { setUploadError('Choose a valid PNG, JPEG or WebP image.'); }
         }
       };
       reader.readAsDataURL(file);
@@ -87,7 +100,7 @@ export const ImageUploadInput: React.FC<ImageUploadInputProps> = ({
       <input
         type="file"
         ref={fileInputRef}
-        accept="image/*"
+        accept="image/png,image/jpeg,image/webp"
         onChange={handleFileChange}
         className="hidden"
       />
@@ -143,10 +156,11 @@ export const ImageUploadInput: React.FC<ImageUploadInputProps> = ({
         </div>
 
         <p className="text-[10px] text-muted mt-2 text-center sm:text-left">
-          Drag &amp; drop your image here, or paste an external HTTP image link.
+          PNG, JPEG or WebP, up to 2 MiB and 16 megapixels. You can also paste an HTTPS image link.
         </p>
       </div>
 
+      {uploadError && <p role="alert" className="text-sm text-error-ink">{uploadError}</p>}
       {helpText && <p className="text-[11px] text-muted font-light">{helpText}</p>}
 
       {/* Live Image Preview Thumbnail Card */}

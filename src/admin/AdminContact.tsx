@@ -10,9 +10,10 @@ export const AdminContact: React.FC = () => {
   const [formData, setFormData] = useState<ContactInfo>(contact);
   const [savedSuccess, setSavedSuccess] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    updateContact(formData);
+    setSavedSuccess(false);
+    if (!await updateContact(formData)) return;
     setSavedSuccess(true);
     setTimeout(() => setSavedSuccess(false), 3500);
   };
@@ -45,7 +46,7 @@ export const AdminContact: React.FC = () => {
           >
             <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-jade" />
             <span className="font-medium">
-              Contact links successfully saved! Portfolio footer and buttons updated.
+              Contact links saved to MongoDB. Public portfolio refresh requested.
             </span>
           </motion.div>
         )}

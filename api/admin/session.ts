@@ -1,24 +1,9 @@
-import type { IncomingMessage, ServerResponse } from 'http';
-import { getAuthenticatedUser } from './authHelper.js';
-
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import { getAuthenticatedUser } from './_authHelper.js';
+import { json, noStore } from './_http.js';
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
-  if (req.method !== 'GET') {
-    res.statusCode = 405;
-    res.setHeader('Content-Type', 'application/json');
-    res.end(JSON.stringify({ error: 'Method Not Allowed' }));
-    return;
-  }
-
+  noStore(res); res.setHeader('Allow', 'GET');
+  if (req.method !== 'GET') { json(res, 405, { error: 'Method Not Allowed' }); return; }
   const user = getAuthenticatedUser(req);
-
-  res.setHeader('Content-Type', 'application/json');
-
-  if (!user) {
-    res.statusCode = 401;
-    res.end(JSON.stringify({ authenticated: false }));
-    return;
-  }
-
-  res.statusCode = 200;
-  res.end(JSON.stringify({ authenticated: true, user }));
+  json(res, 200, { authenticated: Boolean(user), ...(user ? { user } : {}) });
 }

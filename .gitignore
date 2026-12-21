@@ -12,7 +12,15 @@ dist-ssr
 *.local
 .env
 .env.*
+*.env
+*.env.*
 .env.local
+!.env.example
+.vercel
+*.pem
+*.key
+*.p12
+*.pfx
 
 # Editor directories and files
 .vscode/*
@@ -28,3 +36,4 @@ dist-ssr
 # Scratch & temporary files
 scratch/
 .tempmediaStorage/
+portfolio_db_fallback.json
