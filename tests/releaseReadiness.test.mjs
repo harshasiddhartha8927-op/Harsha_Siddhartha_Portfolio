@@ -108,6 +108,7 @@ test('Vercel build is gated, Node.js is pinned, and only six public function fil
   const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
   const config = JSON.parse(readFileSync('vercel.json', 'utf8'));
   assert.equal(pkg.engines.node, '24.x'); assert.equal(readFileSync('.nvmrc', 'utf8').trim(), '24');
+  assert.equal(config.installCommand, 'npm ci --include=dev');
   assert.equal(config.buildCommand, 'npm run check:release && npm run build'); assert.equal(config.outputDirectory, 'dist');
   const deployable = readdirSync('api', { recursive: true }).filter(path => /\.[cm]?[jt]s$/.test(path) && !path.split(/[\\/]/).at(-1).startsWith('_') && !path.endsWith('.d.ts')).map(path => path.replaceAll('\\', '/')).sort();
   assert.deepEqual(deployable, ['admin/data.ts', 'admin/login.ts', 'admin/logout.ts', 'admin/session.ts', 'portfolio.ts', 'send-email.ts']);

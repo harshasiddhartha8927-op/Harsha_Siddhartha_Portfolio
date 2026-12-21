@@ -14,6 +14,8 @@ Contact delivery supports Resend or Gmail SMTP. With `EMAIL_PROVIDER=gmail`, con
 
 Automatic Vercel deployments are disabled for `main` and `codex/portfolio-security-guide` through the branch-specific `git.deploymentEnabled` setting in `vercel.json`. Publishing code to either branch does not authorize a release. Complete the production checklist and obtain deployment approval before releasing; these rules do not disable other branches.
 
+For Vercel Production builds, set both `NODE_ENV` and `PORTFOLIO_ENV` to exactly `production`, without quotes or surrounding whitespace. The install command includes development dependencies explicitly (`npm ci --include=dev`) so TypeScript and Vite remain available when `NODE_ENV=production`.
+
 ## Server environments and portfolio data
 
 See [MongoDB environments](docs/environments.md) for private local configuration,

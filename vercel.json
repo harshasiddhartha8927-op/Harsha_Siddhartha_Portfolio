@@ -7,7 +7,7 @@
       "main": false
     }
   },
-  "installCommand": "npm ci",
+  "installCommand": "npm ci --include=dev",
   "buildCommand": "npm run check:release && npm run build",
   "outputDirectory": "dist",
   "headers": [
