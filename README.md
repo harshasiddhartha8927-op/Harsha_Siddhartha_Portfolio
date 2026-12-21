@@ -10,6 +10,8 @@ Use Node.js 24 for local development, CI, and hosting. See [the security audit](
 
 Run `npm run test:server`, `npm run build`, and `npm run check:secrets -- --history --bundle`. Use `node scripts/generate-password-hash.js` for a hidden password prompt with no default or plaintext logging. Do not pass passwords as command-line arguments.
 
+Contact delivery supports Resend or Gmail SMTP. With `EMAIL_PROVIDER=gmail`, configure `GMAIL_USER` and a dedicated Google App Password in `GMAIL_APP_PASSWORD` privately in Vercel's Production scope. Gmail uses authenticated TLS to `smtp.gmail.com:465`; the sender is derived from `GMAIL_USER`, so no custom sending domain is required. Enable Google 2-Step Verification and never use the normal account password. The recipient remains the saved portfolio `contact.email`; visitors can only supply their Reply-To address, subject and message. Existing Resend configuration remains supported when the provider is unset or `resend`.
+
 Automatic Vercel deployments are disabled for `main` and `codex/portfolio-security-guide` through the branch-specific `git.deploymentEnabled` setting in `vercel.json`. Publishing code to either branch does not authorize a release. Complete the production checklist and obtain deployment approval before releasing; these rules do not disable other branches.
 
 ## Server environments and portfolio data

@@ -27,7 +27,7 @@ test('all mandatory production configuration names are checked without logging v
   }
 });
 test('private configuration cannot be placed in browser-exposed environment names', async () => {
-  for (const name of ['VITE_SESSION_SECRET', 'VITE_MONGODB_URI', 'NEXT_PUBLIC_RESEND_API_KEY', 'VITE_ADMIN_PASSWORD_HASH']) await assert.rejects(validates({ ...production(), [name]: 'test-only-marker' }), { code: 'PUBLIC_SECRET_FORBIDDEN' });
+  for (const name of ['VITE_SESSION_SECRET', 'VITE_MONGODB_URI', 'NEXT_PUBLIC_RESEND_API_KEY', 'VITE_ADMIN_PASSWORD_HASH', 'VITE_GMAIL_APP_PASSWORD', 'NEXT_PUBLIC_GMAIL_USER']) await assert.rejects(validates({ ...production(), [name]: 'test-only-marker' }), { code: 'PUBLIC_SECRET_FORBIDDEN' });
 });
 test('production rejects Development cluster SRV and direct-node aliases', () => {
   for (const host of ['cluster011.qw22e2u.mongodb.net', 'ac-e26qgjj-shard-00-00.qw22e2u.mongodb.net']) assert.throws(() => readMongoConfig({ ...production(), MONGODB_ALLOWED_HOSTS: host }), { code: 'DEVELOPMENT_CLUSTER_FORBIDDEN' });
@@ -41,6 +41,22 @@ test('production email requires a proper sender and supports the documented key 
   assert.equal(readEmailConfig({ ...env, RESEND_API_KEY: 'test-only-alias-key' }).from, env.EMAIL_FROM);
   for (const EMAIL_FROM of ['onboarding@resend.dev', 'Portfolio <onboarding@resend.dev>']) assert.throws(() => readEmailConfig({ ...production(), EMAIL_FROM }), { code: 'EMAIL_SENDER_REQUIRED' });
   for (const EMAIL_FROM of ['invalid', 'sender@example.invalid\r\nBcc: other@example.invalid', 'Name <sender@example.invalid', 'sender@example.invalid>']) assert.throws(() => readEmailConfig({ ...production(), EMAIL_FROM }), { code: 'INVALID_EMAIL_SENDER' });
+});
+
+test('Gmail production release validates without a Resend domain and does not modify environment', async () => {
+  const env = { ...production(), EMAIL_PROVIDER: 'gmail', GMAIL_USER: 'owner@gmail.com', GMAIL_APP_PASSWORD: 'a'.repeat(16), EMAIL_FROM: '', EMAIL_SERVICE_API_KEY: '' };
+  const before = structuredClone(env);
+  await validates(env); assert.deepEqual(env, before);
+  assert.equal(readEmailConfig(env).from, 'Portfolio Contact Form <owner@gmail.com>');
+  assert.equal(readEmailConfig({ ...env, GMAIL_APP_PASSWORD: 'aaaa '.repeat(4).trim() }).appPassword, 'a'.repeat(16));
+});
+
+test('Gmail and unknown provider misconfiguration fail closed without logging the supplied values', () => {
+  const env = { ...production(), EMAIL_PROVIDER: 'gmail', GMAIL_USER: 'owner@gmail.com', GMAIL_APP_PASSWORD: 'a'.repeat(16) };
+  for (const bad of [{ GMAIL_USER: '' }, { GMAIL_USER: 'owner@example.invalid' }, { GMAIL_USER: 'owner@gmail.com\r\nBcc: other@example.invalid' }, { GMAIL_APP_PASSWORD: '' }, { GMAIL_APP_PASSWORD: 'test-only-invalid-app-password' }]) {
+    assert.throws(() => readEmailConfig({ ...env, ...bad }), error => error.code === 'GMAIL_NOT_CONFIGURED' && !Object.values(bad).some(value => value && error.message.includes(value)));
+  }
+  assert.throws(() => readEmailConfig({ ...production(), EMAIL_PROVIDER: 'other' }), { code: 'INVALID_EMAIL_PROVIDER' });
 });
 function storage({ roles = [{ role: 'readWrite', db: 'portfolio_production' }], document = { environment: 'production', data: { contact: { email: 'owner@example.invalid' } } }, indexes = [{ key: { expiresAt: 1 }, expireAfterSeconds: 0 }] } = {}) {
   const calls = [];

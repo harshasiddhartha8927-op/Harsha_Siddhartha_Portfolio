@@ -59,6 +59,8 @@ Set these variables in the hosting platform's **Production** environment:
 | `EMAIL_SERVICE_API_KEY` | Required for release/contact delivery; `RESEND_API_KEY` remains a supported alias |
 | `EMAIL_FROM` | Sender on a Resend-verified domain; required by the release gate |
 
+For Gmail delivery, set `EMAIL_PROVIDER=gmail`, `GMAIL_USER` to the sending Google account and `GMAIL_APP_PASSWORD` to a dedicated Google App Password, entered privately in Vercel. Google 2-Step Verification is required. The sender is derived from that account; Resend keys and `EMAIL_FROM` are not required for this provider. The SMTP host and TLS port are fixed, certificates are verified, file/URL attachment access is disabled, and failures do not expose credentials or claim success. The receiving inbox is still the saved portfolio `contact.email`.
+
 Production has no local `.env` loader. `.vercelignore` excludes local environment files and the JSON backup from deployment. No Production target is guessed or provisioned. Missing settings fail closed. Production cannot connect to the confirmed Development cluster, even if its URI is mistakenly supplied. A saved environment marker adds a further wrong-environment guard.
 
 Production ignores `DEV_DNS_SERVERS`, even if it is accidentally set on the host. It never calls the Development DNS override and uses the hosting platform's native resolver. Leave this variable unset in hosting settings; no production DNS IPs are hardcoded.

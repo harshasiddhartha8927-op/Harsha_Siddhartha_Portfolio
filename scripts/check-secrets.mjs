@@ -9,7 +9,7 @@ const rules = [
   ['private-key', /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g],
   ['provider-key', /\b(?:AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|sk_live_[A-Za-z0-9]{16,}|re_[A-Za-z0-9_]{24,}|sk-(?:proj-)?[A-Za-z0-9_-]{32,})\b/g],
   ['credential-in-uri', /(?:mongodb(?:\+srv)?|postgres(?:ql)?|mysql):\/\/[^\s/"'`:@]+:([^\s@"'`]+)@/gi],
-  ['literal-server-secret', /(?:SESSION_SECRET|ADMIN_PASSWORD_HASH|EMAIL_SERVICE_API_KEY|RESEND_API_KEY)["']?\s*[:=]\s*["'`]([^"'`\n]{12,})["'`]/g],
+  ['literal-server-secret', /(?:SESSION_SECRET|ADMIN_PASSWORD_HASH|EMAIL_SERVICE_API_KEY|RESEND_API_KEY|GMAIL_APP_PASSWORD)["']?\s*[:=]\s*["'`]([^"'`\n]{12,})["'`]/g],
   ['literal-password', /\bpassword\s*=\s*(?:process\.argv\[\d+\]\s*\|\|\s*)?["'`]([^"'`\n]{6,})["'`]/gi],
 ];
 const placeholder = value => /test-only|contract-test|example|placeholder|<[^>]+>|\$\{|\.repeat\(|(?:^|:)dummy(?:$|:)/i.test(value);

@@ -6,7 +6,7 @@ const fail = (code, message) => { throw new ConfigurationError(code, message); }
 export function validateReleaseConfiguration(env = process.env, nodeVersion = process.versions.node) {
   if (Number(nodeVersion.split('.')[0]) !== 24) fail('NODE_24_REQUIRED', 'Release checks require Node.js 24.');
   if (env.NODE_ENV !== 'production' || env.PORTFOLIO_ENV !== 'production') fail('PRODUCTION_REQUIRED', 'Release checks require NODE_ENV=production and PORTFOLIO_ENV=production.');
-  const privateNames = /(?:SECRET|PASSWORD|MONGODB|RESEND|SERVICE_API_KEY|ADMIN_USERNAME)/i;
+  const privateNames = /(?:SECRET|PASSWORD|MONGODB|RESEND|GMAIL|SERVICE_API_KEY|ADMIN_USERNAME)/i;
   if (Object.keys(env).some(key => /^(VITE_|NEXT_PUBLIC_)/.test(key) && privateNames.test(key) && env[key])) fail('PUBLIC_SECRET_FORBIDDEN', 'Remove server-only configuration from browser-exposed environment variable names.');
   const result = validateServerEnvironment(env);
   try { readEmailConfig(env); }

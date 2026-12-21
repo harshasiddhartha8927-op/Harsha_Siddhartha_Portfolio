@@ -108,13 +108,23 @@ export function readAppOrigin(env = process.env) {
 }
 
 export function readEmailConfig(env = process.env) {
+  const provider = value(env, 'EMAIL_PROVIDER') || 'resend';
+  if (provider === 'gmail') {
+    const user = value(env, 'GMAIL_USER').toLowerCase();
+    const appPassword = value(env, 'GMAIL_APP_PASSWORD').replace(/\s/g, '');
+    if (!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:gmail|googlemail)\.com$/.test(user) || user.length > 254 || !/^[a-zA-Z0-9]{16}$/.test(appPassword)) {
+      fail('GMAIL_NOT_CONFIGURED', 'Configure GMAIL_USER and a Google App Password privately on the server.');
+    }
+    return { provider, user, appPassword, from: `Portfolio Contact Form <${user}>` };
+  }
+  if (provider !== 'resend') fail('INVALID_EMAIL_PROVIDER', 'EMAIL_PROVIDER must be resend or gmail.');
   const apiKey = value(env, 'EMAIL_SERVICE_API_KEY') || value(env, 'RESEND_API_KEY');
   const from = value(env, 'EMAIL_FROM') || (value(env, 'NODE_ENV') === 'development' ? 'Portfolio Contact Form <onboarding@resend.dev>' : '');
   if (!apiKey || !from) fail('EMAIL_NOT_CONFIGURED', 'Configure a server-side email service key and EMAIL_FROM for contact delivery.');
   const address = from.match(/^(?:[^<>\r\n]{1,80} <)?([^\s<>@]+@[^\s<>@]+\.[^\s<>@]+)>?$/)?.[1];
   if (!address || from.length > 320 || /[\r\n\u0000]/.test(from) || from.includes('<') !== from.endsWith('>')) fail('INVALID_EMAIL_SENDER', 'EMAIL_FROM must be a valid sender address with no line breaks.');
   if (value(env, 'NODE_ENV') === 'production' && address.toLowerCase().endsWith('@resend.dev')) fail('EMAIL_SENDER_REQUIRED', 'Production contact delivery requires a sender on your verified domain.');
-  return { apiKey, from };
+  return { provider, apiKey, from };
 }
 
 export function validateServerEnvironment(env = process.env) {

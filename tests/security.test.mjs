@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { MongoClient } from 'mongodb';
 import bcrypt from 'bcryptjs';
+import nodemailer from 'nodemailer';
 import { spawnSync } from 'node:child_process';
 
 Object.assign(process.env, { NODE_ENV: 'development', PORTFOLIO_ENV: 'development', APP_ORIGIN: 'http://test.local',
@@ -12,6 +13,18 @@ Object.assign(process.env, { NODE_ENV: 'development', PORTFOLIO_ENV: 'developmen
   EMAIL_SERVICE_API_KEY: 'test-only-email-key', EMAIL_FROM: 'Portfolio QA <sender@example.invalid>',
 });
 let buckets = new Map(), fail = false, deliveries = [], now = 1234560000000, deliveryMode = 'ok';
+let smtpOptions, smtpMessages = [], smtpCloses = 0;
+mock.method(nodemailer, 'createTransport', options => {
+  smtpOptions = options;
+  return {
+    async sendMail(message) {
+      smtpMessages.push(message);
+      if (deliveryMode === 'throw') throw new Error('private-test-smtp-credential-detail');
+      return deliveryMode === 'ok' ? { accepted: message.to, rejected: [] } : { accepted: [], rejected: message.to };
+    },
+    close() { smtpCloses++; },
+  };
+});
 const originalNow = Date.now;
 mock.method(Date, 'now', () => now);
 mock.method(MongoClient.prototype, 'connect', async function () { return this; });
@@ -47,8 +60,8 @@ async function request(handler, body, headers = {}, method = 'POST') {
   await handler({ method, body, socket: { remoteAddress: '127.0.0.1' }, headers: { host: 'test.local', origin: 'http://test.local', 'content-type': 'application/json', ...headers } }, res);
   return res;
 }
-beforeEach(() => { buckets.clear(); fail = false; deliveries = []; now = 1234560000000; deliveryMode = 'ok'; delete process.env.VERCEL;
-  Object.assign(process.env, { NODE_ENV: 'development', PORTFOLIO_ENV: 'development', APP_ORIGIN: 'http://test.local', EMAIL_SERVICE_API_KEY: 'test-only-email-key', RESEND_API_KEY: '', EMAIL_FROM: 'Portfolio QA <sender@example.invalid>' });
+beforeEach(() => { buckets.clear(); fail = false; deliveries = []; smtpOptions = undefined; smtpMessages = []; smtpCloses = 0; now = 1234560000000; deliveryMode = 'ok'; delete process.env.VERCEL;
+  Object.assign(process.env, { NODE_ENV: 'development', PORTFOLIO_ENV: 'development', APP_ORIGIN: 'http://test.local', EMAIL_PROVIDER: 'resend', GMAIL_USER: '', GMAIL_APP_PASSWORD: '', EMAIL_SERVICE_API_KEY: 'test-only-email-key', RESEND_API_KEY: '', EMAIL_FROM: 'Portfolio QA <sender@example.invalid>' });
 });
 after(() => { mock.restoreAll(); assert.equal(Date.now, originalNow); });
 
@@ -150,6 +163,50 @@ test('email misconfiguration fails closed, honeypot is inert, and legacy key ali
   process.env.RESEND_API_KEY = 'test-only-legacy-email-key';
   assert.equal((await request(contact, body)).statusCode, 200);
   assert.equal(deliveries.length, 1);
+});
+
+const gmail = () => Object.assign(process.env, {
+  EMAIL_PROVIDER: 'gmail', GMAIL_USER: 'owner@gmail.com', GMAIL_APP_PASSWORD: 'a'.repeat(16),
+  EMAIL_SERVICE_API_KEY: '', RESEND_API_KEY: '', EMAIL_FROM: '',
+});
+
+test('Gmail SMTP uses verified TLS, fixed sender/recipient, escaped content and shared contact limits', async () => {
+  gmail();
+  const body = { visitorEmail: 'visitor@example.invalid', subject: 'A project', message: '<img src=x onerror=alert(1)>', to: 'attacker@example.invalid', from: 'attacker@example.invalid' };
+  for (let i = 0; i < 3; i++) assert.equal((await request(contact, body)).statusCode, 200);
+  assert.equal((await request(contact, body)).statusCode, 429);
+  assert.equal(deliveries.length, 0); assert.equal(smtpMessages.length, 3); assert.equal(smtpCloses, 3);
+  assert.equal(smtpOptions.host, 'smtp.gmail.com'); assert.equal(smtpOptions.port, 465); assert.equal(smtpOptions.secure, true);
+  assert.equal(smtpOptions.tls.rejectUnauthorized, true); assert.equal(smtpOptions.tls.minVersion, 'TLSv1.2');
+  assert.ok(smtpOptions.connectionTimeout <= 15000 && smtpOptions.socketTimeout <= 15000);
+  assert.equal(smtpOptions.disableFileAccess, true); assert.equal(smtpOptions.disableUrlAccess, true);
+  assert.equal(smtpMessages[0].from, 'Portfolio Contact Form <owner@gmail.com>');
+  assert.deepEqual(smtpMessages[0].to, ['owner@example.invalid']);
+  assert.equal(smtpMessages[0].replyTo, body.visitorEmail);
+  assert.match(smtpMessages[0].html, /&lt;img/); assert.ok(!smtpMessages[0].html.includes('<img'));
+});
+
+test('Gmail rejected recipients and SMTP errors fail without credential details and always close transport', async () => {
+  gmail();
+  const body = { visitorEmail: 'visitor@example.invalid', subject: 'A project', message: 'Hello' };
+  for (const mode of ['reject', 'throw']) {
+    deliveryMode = mode;
+    const response = await request(contact, body);
+    assert.equal(response.statusCode, 502); assert.equal(response.body.success, false);
+    assert.ok(!response.raw.includes('private-test-smtp'));
+    assert.ok(!response.raw.includes(process.env.GMAIL_APP_PASSWORD));
+  }
+  assert.equal(smtpCloses, 2);
+});
+
+test('Gmail missing credentials, invalid Origin and injected headers never open an SMTP transport', async () => {
+  gmail();
+  const body = { visitorEmail: 'visitor@example.invalid', subject: 'A project', message: 'Hello' };
+  assert.equal((await request(contact, body, { origin: 'https://other.example.invalid' })).statusCode, 403);
+  assert.equal((await request(contact, { ...body, subject: 'Hi\r\nBcc: other@example.invalid' })).statusCode, 400);
+  process.env.GMAIL_APP_PASSWORD = '';
+  assert.equal((await request(contact, body)).statusCode, 503);
+  assert.equal(smtpMessages.length, 0); assert.equal(smtpOptions, undefined);
 });
 test('only real API entry points are deployable and private helpers cannot become routes', () => {
   const entries = ['api/portfolio.ts', 'api/send-email.ts', 'api/admin/login.ts', 'api/admin/logout.ts', 'api/admin/session.ts', 'api/admin/data.ts'];
